@@ -1,0 +1,125 @@
+
+/* Ruby works on this file */
+
+/* Main chirp card */
+.chirp-card {
+  background-color: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px auto;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Card header */
+.chirp-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Author avatar */
+.chirp-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #eee5f5;
+  color: #39134e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Uploaded avatar image */
+.chirp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Author name */
+.chirp-author {
+  margin: 0;
+  font-size: 16px;
+  color: #39134e;
+}
+
+/* Created date */
+.chirp-date {
+  font-size: 12px;
+  color: #777;
+}
+
+/* Chirp message */
+.chirp-content {
+  margin: 16px 0;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Mood and category container */
+.chirp-metadata {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Common mood badge styling */
+.chirp-mood {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* Positive mood */
+.mood-positive {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+/* Neutral mood */
+.mood-neutral {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+/* Negative mood */
+.mood-negative {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Chaotic mood */
+.mood-chaotic {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+
+/* Category tag */
+.chirp-category {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* Mobile friendly card */
+@media (max-width: 600px) {
+  .chirp-card {
+    padding: 14px;
+  }
+
+  .chirp-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
