@@ -3,11 +3,16 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="stylesheet" href="components/create-chirp.css" />
 		<link rel="stylesheet" href="style.css" />
+		<link rel="stylesheet" href="components/filters.css" />
+		<link rel="stylesheet" href="components/create-chirp.css" />
 		<link rel="stylesheet" href="components/chirps.css" />
-		<title>Document</title>
+
+		<title>HYPER CHIRP</title>
+
 		<script defer src="components/create-chirp.js"></script>
+		<script type="module" src="components/feed.js"></script>
+		<script type="module" src="components/filters.js"></script>
 	</head>
 	<body>
 		<div class="for-a-loader" id="for-a-loader"></div>
@@ -95,24 +100,16 @@
 		</div>
 
 		<main class="container">
-					<nav class="filters">
-			<button class="filter-chip active" data-filter="all">All</button>
+			<div class="filters-wrapper">
+				<button id="scroll-left" class="filter-scroll">❮</button>
 
-			<button class="filter-chip" data-filter="frontend">
-				#frontend
-			</button>
+				<nav class="filters" id="filters"></nav>
 
-			<button class="filter-chip" data-filter="ux">#ux</button>
+				<button id="scroll-right" class="filter-scroll">❯</button>
+			</div>
 
-			<button class="filter-chip" data-filter="attendance">
-				#attendance
-			</button>
-
-			<button class="filter-chip" data-filter="career">#career</button>
-		</nav>
 			<h2>Latest Chirps</h2>
 			<div id="chirps"></div>
 		</main>
-
 	</body>
 </html>
