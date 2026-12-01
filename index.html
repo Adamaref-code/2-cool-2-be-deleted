@@ -6,8 +6,11 @@
 		<link rel="stylesheet" href="components/create-chirp.css" />
 		<link rel="stylesheet" href="style.css" />
 		<link rel="stylesheet" href="components/chirps.css" />
-		<title>Document</title>
+
+		<title>HYPER CHIRP</title>
+		
 		<script defer src="components/create-chirp.js"></script>
+		<script type="module" src="components/feed.js"></script>
 	</head>
 	<body>
 		<div class="for-a-loader" id="for-a-loader"></div>
@@ -95,24 +98,28 @@
 		</div>
 
 		<main class="container">
-					<nav class="filters">
-			<button class="filter-chip active" data-filter="all">All</button>
+			<nav class="filters">
+				<button class="filter-chip active" data-filter="all">
+					All
+				</button>
 
-			<button class="filter-chip" data-filter="frontend">
-				#frontend
-			</button>
+				<button class="filter-chip" data-filter="frontend">
+					#frontend
+				</button>
 
-			<button class="filter-chip" data-filter="ux">#ux</button>
+				<button class="filter-chip" data-filter="ux">#ux</button>
 
-			<button class="filter-chip" data-filter="attendance">
-				#attendance
-			</button>
+				<button class="filter-chip" data-filter="attendance">
+					#attendance
+				</button>
 
-			<button class="filter-chip" data-filter="career">#career</button>
-		</nav>
+				<button class="filter-chip" data-filter="career">
+					#career
+				</button>
+			</nav>
 			<h2>Latest Chirps</h2>
+			<!-- The api fetched feed is populated dinamically here -->
 			<div id="chirps"></div>
 		</main>
-
 	</body>
 </html>

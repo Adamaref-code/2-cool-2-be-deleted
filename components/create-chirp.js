@@ -66,6 +66,12 @@ async function postChirp(payload) {
 		);
 		if (!response.ok) throw new Error('http', response.status);
 		hideLoaderIcon();
+
+		// refresh the feed
+		if (window.refreshFeed) {
+			await window.refreshFeed();
+		}
+
 		await classifyChirp(payload.content, 'FED28-DEC1-86D3FB');
 		composeForm.reset();
 	} catch (error) {
