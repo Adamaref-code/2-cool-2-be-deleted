@@ -66,6 +66,7 @@ async function postChirp(payload) {
 		);
 		if (!response.ok) throw new Error('http', response.status);
 		hideLoaderIcon();
+		await classifyChirp(payload.content, 'FED28-DEC1-86D3FB');
 		composeForm.reset();
 	} catch (error) {
 		console.error(error);
@@ -116,4 +117,23 @@ async function uploadAvatar(file) {
 
 	const result = await response.json();
 	return result.secure_url;
+}
+
+async function classifyChirp(content, classCode) {
+	const response = await fetch(
+		'https://hyperchirp.vercel.app/api/sentiment',
+		{
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-Class-Code': classCode
+			},
+			body: JSON.stringify({ content })
+		}
+	);
+	const result = await response.json();
+	console.log(result);
+	if (!response.ok)
+		throw new Error(result.error || 'HTTP ' + response.status);
+	return result;
 }
