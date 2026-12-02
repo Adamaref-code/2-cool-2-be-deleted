@@ -4,20 +4,20 @@ html {
 	margin: 0;
 	padding: 0;
 }
+.submit_button {
+	background-color: var(--color-primary);
+	color: var(--color-white);
+}
 .chirp-form {
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
+	font-family: var(--font-family);
 	display: flex;
 	flex-direction: column;
-	position: absolute;
-	top: 20%;
-	left: 13%;
-	height: fit-content;
-	width: 70vw;
+	position: sticky;
 	background-color: var(--color-white);
 	padding: 1.7vw;
-	box-shadow: 2px 0px 5px 2px rgba(33, 32, 32, 0.251);
-	border-radius: 20px;
+	box-shadow: var(--shadow-sm);
+	border-radius: var(--radius-lg);
+	padding: 4vw;
 }
 
 .hidden {
@@ -42,61 +42,20 @@ textarea,
 label,
 button,
 input::placeholder {
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
+	font-family: var(--font-family);
+}
+#tag::placeholder {
+	color: var(--color-primary);
 }
 .anonymous {
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
-}
-
-.chirp-form__top {
-	display: flex;
-	justify-content: space-between;
-	margin-bottom: 5vw;
+	font-family: var(--font-family);
 }
 
 .chirp-form__close {
 	border: none;
 	background-color: transparent;
 	font-size: 1rem;
-	color: rgba(72, 69, 69, 0.746);
-}
-
-.chirp-form__username-and-image {
-	background-color: #ebeced;
-	border-radius: 26px;
-	width: 50vw;
-	display: flex;
-	align-items: center;
-	height: 11vw;
-	gap: 3vw;
-}
-
-.username {
-	margin-left: 0;
-	height: 11vw;
-	color: red;
-}
-#author {
-	height: 10vw;
-	padding: 0;
-	margin: 0;
-	width: 20vw;
-}
-
-.cursor {
-	animation-name: 'cursor-blinking';
-	animation-duration: 1s;
-}
-
-@keyframes cursor-blinking {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
+	color: var(--color-primary);
 }
 
 input,
@@ -124,57 +83,26 @@ hr {
 	gap: 0;
 }
 
-.submit_button {
-	font-size: 0.8rem;
-	background-color: #dee908;
-	border: none;
-	border-radius: 20px;
-	padding: 2vw;
-	width: 20vw;
-	color: rgb(35, 34, 34);
-	margin-left: 6vw;
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
-}
-
-#tag {
-	font-size: 0.8rem;
-	width: 15vw;
-}
-
 #sentiment {
 	font-size: 0.8rem;
-	width: 24vw;
-	background: #e6eef2;
-	background: linear-gradient(
-		180deg,
-		rgb(249, 249, 249) 0%,
-		rgba(223, 223, 224, 0.52) 50%,
-		rgba(184, 184, 186, 0.565) 100%
-	);
-	border: none;
-	border-radius: 20px;
+	background: var(--color-white);
+	border: solid 1px var(--color-primary);
+	border-radius: var(--radius-pill);
 	padding: 2vw 5vw;
 	text-align: left;
 }
 #sentiment:open {
-	border-radius: 0px;
+	border-radius: 20px 20px 0 0;
+	border-style: solid solid none solid;
 }
 select,
 ::picker(select) {
 	font-size: 0.8rem;
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
-	appearance: base-select;
-	border: none;
-	border-radius: 0 0 14px 14px;
-	background: #e6eef2;
-	background: linear-gradient(
-		180deg,
-		rgba(184, 184, 186, 0.565) 0%,
-		rgba(223, 223, 224, 0.52) 50%,
-		rgb(249, 249, 249) 100%
-	);
+	font-family: var(--font-family);
+	border: solid 1px var(--color-primary);
+	border-style: none solid solid solid;
+	border-radius: 0px 0px 14px 14px;
+	background: var(--color-white);
 	position-area: bottom;
 	position-try-fallbacks: none;
 }
@@ -182,10 +110,20 @@ select::picker-icon {
 	color: #948e8e;
 }
 
+option {
+	padding: 1vw;
+	margin: 1vw;
+}
+
 .gray-overlay {
-	background-color: #bcbec062;
-	height: 1000vw;
+	background-color: #bcbec0ab;
+	height: 1000vh;
 	width: 100vw;
+	padding: 0;
+	margin: 0;
+	position: absolute;
+	top: 0;
+	left: 0;
 }
 
 .loader-icon {
@@ -213,13 +151,13 @@ select::picker-icon {
 }
 .error {
 	position: absolute;
-	bottom: 0px;
-	background-color: #ff5656;
-	border-radius: 17px;
-	color: #eddede;
+	bottom: 20px;
+	background-color: var(--color-error);
+	border-radius: var(--radius-pill);
+	color: var(--color-white);
 	padding: 2.7vw;
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
+	font-family: var(--font-family);
+	z-index: 1000;
 }
 /*
 Hide the original input
@@ -234,8 +172,7 @@ The label acts as a button, so we style it accordingly
 label {
 	padding: 0;
 	background: transparent;
-	font-family:
-		'SF-Pro-Display-Regular.otf', Verdana, Geneva, Tahoma, sans-serif;
+	font-family: var(--font-family);
 	color: #fff;
 	cursor: pointer;
 	/*
@@ -245,4 +182,164 @@ label {
 	-moz-user-select: none;
 	-webkit-user-select: none;
 	-ms-user-select: none;
+}
+
+.button-container {
+	display: flex;
+	justify-content: end;
+	padding: 0;
+	margin: 0;
+}
+
+.mood__positive {
+	border-radius: var(--radius-pill);
+	background-color: var(--color-success);
+	opacity: 0.8;
+}
+.mood__negative {
+	border-radius: var(--radius-pill);
+	background-color: var(--color-error);
+	opacity: 0.8;
+}
+.mood__neutral {
+	border-radius: var(--radius-pill);
+	background-color: var(--color-neutral);
+	opacity: 0.8;
+}
+.mood__chaotic {
+	border-radius: var(--radius-pill);
+	background-color: var(--color-chaotic);
+	opacity: 0.8;
+}
+
+/* mobile */
+@media (max-width: 460px) {
+	#tag {
+		font-size: 0.8rem;
+		width: 15vw;
+	}
+
+	#author {
+		height: 10vw;
+		padding: 0;
+		margin: 0;
+		width: 20vw;
+	}
+
+	#open-chirp-form-button {
+		height: 8vw;
+		width: 22vw;
+		margin: 0;
+		padding: 1vw;
+	}
+	.chirp-form {
+		top: 15%;
+		left: 13%;
+		width: 75vw;
+	}
+	.chirp-form__username-and-image {
+		border-radius: var(--radius-pill);
+		background-color: rgba(243, 243, 243, 0.751);
+		width: 50vw;
+		display: flex;
+		align-items: center;
+		height: 11vw;
+		gap: 3vw;
+	}
+	.username {
+		margin-left: 0;
+		height: 11vw;
+	}
+	.submit_button {
+		font-size: 0.8rem;
+		border: none;
+		border-radius: 20px;
+		padding: 2vw;
+		width: 20vw;
+		margin-left: 6vw;
+		font-family: var(--font-family);
+	}
+	.chirp-form__top {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 5vw;
+	}
+	select,
+	::picker(select) {
+		appearance: base-select;
+	}
+}
+
+@media (min-width: 460px) {
+	#tag {
+		font-size: 0.8rem;
+		width: 15vw;
+		padding: 0;
+		margin: 0;
+	}
+
+	.chirp-form__top {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 1vw;
+	}
+
+	#author {
+		height: 4vw;
+		padding: 0;
+		margin: 0;
+		width: 20vw;
+	}
+
+	.chirp-form__close {
+		font-size: 1.4rem;
+	}
+	#sentiment {
+		width: 8vw;
+		height: 3vw;
+		padding: 0;
+		margin: 0;
+	}
+	#open-chirp-form-button {
+		height: 2vw;
+		width: 6vw;
+		margin: 0;
+		padding: 0;
+	}
+
+	.chirp-form {
+		top: 5%;
+		left: 30%;
+		width: 40vw;
+		height: 20vw;
+		padding: 2vw;
+	}
+	#message {
+		color: #948e8e;
+		margin: 0;
+		padding: 2vw;
+	}
+	.chirp-form__username-and-image {
+		background-color: #ebeced;
+		border-radius: 26px;
+		width: 15vw;
+		display: flex;
+		align-items: center;
+		height: 3vw;
+	}
+	.username {
+		margin-left: 0;
+		height: 5vw;
+	}
+	.submit_button,
+	#submit_button {
+		font-size: 0.8rem;
+		border: none;
+		border-radius: 20px;
+		padding: 0;
+		width: 13vw;
+		margin-left: 1.4vw;
+		height: 3vw;
+		font-family: var(--font-family);
+	}
 }

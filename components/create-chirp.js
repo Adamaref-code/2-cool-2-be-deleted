@@ -57,7 +57,7 @@ async function postChirp(payload) {
 	try {
 		showLoaderIcon();
 		const response = await fetch(
-			'https://hyperchirp.vercel.app/api/chirps',
+			'https://hyperchirp.vercel.app/api/chrps',
 			{
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
