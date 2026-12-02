@@ -3,7 +3,8 @@
     border: none;
     border-radius: 999px;
     padding: 0.35rem 0.75rem;
-    background: #ececec;
+    background: var(--color-background);
+
     color: var(--color-text);
     font-size: var(--font-size-xs);
     cursor: pointer;
@@ -13,7 +14,7 @@
 
 .filter-chip.active {
     background: var(--color-primary);
-    color: white;
+    color: var( --color-white);
 }
 
 .filters {

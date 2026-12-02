@@ -14,7 +14,7 @@ html {
 	left: 13%;
 	height: fit-content;
 	width: 70vw;
-	background-color: #f8f8f8;
+	background-color: var(--color-white);
 	padding: 1.7vw;
 	box-shadow: 2px 0px 5px 2px rgba(33, 32, 32, 0.251);
 	border-radius: 20px;
