@@ -1,4 +1,3 @@
-
 // Ruby works on this file
 
 export function createChirpCard(chirp) {
