@@ -159,7 +159,6 @@ export function createChirpCard(chirp) {
   // Create like button
   const likeButton = document.createElement("button");
   likeButton.className = "chirp-like-button";
-  likeButton.type = "button";
   likeButton.setAttribute("aria-label", "Like chirp");
 
   // Create heart icon
@@ -224,7 +223,6 @@ export function createChirpCard(chirp) {
 
   } catch (error) {
     console.error("Error liking chirp:", error);
-    alert("Unable to like chirp. Please try again.");
     likeButton.disabled = false;
   }
   });
