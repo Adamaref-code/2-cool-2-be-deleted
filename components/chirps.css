@@ -16,8 +16,37 @@
 /* Card header */
 .chirp-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Author information container */
+.chirp-author-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Username and mood on the same row */
+.chirp-author-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Feeling text */
+.chirp-feeling {
+  font-size: 13px;
+}
+
+/* Position category at the top-right */
+.chirp-header .chirp-category {
+  margin-left: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 /* Author avatar */
@@ -47,6 +76,9 @@
   margin: 0;
   font-size: 16px;
   color: #39134e;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Created date */
@@ -61,13 +93,6 @@
   font-size: 16px;
   line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-/* Mood and category container */
-.chirp-metadata {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 /* Common mood badge styling */
@@ -110,6 +135,46 @@
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 13px;
+}
+
+
+/* Like button */
+.chirp-like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  color: #777;
+  cursor: pointer;
+}
+
+/* Liked heart */
+.chirp-like-button.liked {
+  color: #e53935;
+}
+
+/* Prevent repeated clicks */
+.chirp-like-button:disabled {
+  cursor: default;
+}
+
+/* Heart icon */
+.chirp-like-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Like count */
+.chirp-like-count {
+  font-size: 14px;
+}
+
+/* Keyboard accessibility */
+.chirp-like-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 /* Mobile friendly card */

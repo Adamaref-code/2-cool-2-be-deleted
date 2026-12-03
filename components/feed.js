@@ -3,11 +3,14 @@
 // console.log('hello from feed.js');
 
 import { createChirpCard } from './chirps.js';
+import { showLoaderIcon } from './create-chirp.js';
+import { hideLoaderIcon } from './create-chirp.js';
 
 const API_URL = 'https://hyperchirp.vercel.app/api/chirps';
 let allChirps = [];
 
 async function loadFeed() {
+	showLoaderIcon();
 	try {
 		const response = await fetch(API_URL);
 
@@ -17,8 +20,10 @@ async function loadFeed() {
 
 		const chirps = await response.json();
 		allChirps = chirps;
+		hideLoaderIcon();
 		return chirps;
 	} catch (error) {
+		hideLoaderIcon();
 		console.error(error);
 		throw error;
 	}
@@ -47,17 +52,13 @@ function renderFeed(chirps) {
 
 async function refreshFeed() {
 	const feed = document.querySelector('#chirps');
-
-	// Loading state
-	feed.innerHTML = `
-    <p>Loading chirps...</p>
-  `;
-
+	showLoaderIcon();
 	try {
 		const chirps = await loadFeed();
-
 		renderFeed(chirps);
+		hideLoaderIcon();
 	} catch (error) {
+		hideLoaderIcon();
 		feed.innerHTML = `
       <div class="error-state">
         <p>Something went wrong. Try reloading.</p>
@@ -84,15 +85,12 @@ export async function filterFeed(tag) {
 		return;
 	}
 
+	const filteredChirps = allChirps.filter((chirp) => {
+		return (
+			chirp.tag &&
+			chirp.tag.toLowerCase().replace('#', '') === tag.toLowerCase()
+		);
+	});
 
-
-    const filteredChirps = allChirps.filter((chirp) => {
-        return (
-            chirp.tag &&
-            chirp.tag.toLowerCase().replace('#', '') ===
-                tag.toLowerCase()
-        );
-    });
-
-    renderFeed(filteredChirps);
+	renderFeed(filteredChirps);
 }

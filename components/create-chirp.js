@@ -1,7 +1,6 @@
 //Rita works on this file
 const composeForm = document.querySelector('#chirp-form');
 const openChirpFormButton = document.getElementById('open-chirp-form-button');
-const closeButtonChirpForm = document.getElementById('chirp-form__close');
 //tapping on Post button in the feed opens the form
 openChirpFormButton.addEventListener('click', showChirpForm);
 //function to open the feed form
@@ -16,15 +15,16 @@ function hideChirpForm() {
 	document.querySelector('.chirp-form').classList.add('hidden');
 }
 
-function showLoaderIcon() {
+export function showLoaderIcon() {
 	const divForALoader = document.querySelector('.for-a-loader');
 	const loaderImage = document.createElement('img');
 	loaderImage.src = './src/images/loader-icon.svg';
 	loaderImage.classList.add('loader-icon');
+	loaderImage.loading = 'lazy';
 	divForALoader.appendChild(loaderImage);
 }
 
-function hideLoaderIcon() {
+export function hideLoaderIcon() {
 	const divForALoader = document.querySelector('.for-a-loader');
 	divForALoader.removeChild(document.querySelector('.loader-icon'));
 }
