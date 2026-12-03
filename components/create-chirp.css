@@ -5,8 +5,8 @@ html {
 	padding: 0;
 }
 .submit_button {
-	background-color: var(--color-primary);
-	color: var(--color-white);
+	background-color: #dee908;
+	color: var(--color-black);
 }
 .chirp-form {
 	font-family: var(--font-family);
