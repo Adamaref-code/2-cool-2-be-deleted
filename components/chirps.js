@@ -1,5 +1,66 @@
 // Ruby works on this file
 
+// Format the chirp creation time
+function formatRelativeTime(createdAt) {
+  if (!createdAt) return "";
+
+  const createdTime = new Date(createdAt).getTime();
+
+  if (Number.isNaN(createdTime)) return "";
+
+  const currentTime = Date.now();
+
+  const seconds = Math.max(
+    0, Math.floor((currentTime - createdTime) / 1000)
+  );
+
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  const weeks = Math.floor(days / 7);
+  const months = Math.floor(days / 30);
+  const years = Math.floor(days / 365);
+
+  if (seconds < 60) {
+    return "Just now";
+  }
+
+  if (minutes < 60) {
+    return minutes === 1
+      ? "1 minute ago"
+      : `${minutes} minutes ago`;
+  }
+
+  if (hours < 24) {
+    return hours === 1
+      ? "1 hour ago"
+      : `${hours} hours ago`;
+  }
+
+  if (days < 7) {
+    return days === 1
+      ? "1 day ago"
+      : `${days} days ago`;
+  }
+
+  if (days < 30) {
+    return weeks === 1
+      ? "1 week ago"
+      : `${weeks} weeks ago`;
+  }
+
+  if (days < 365) {
+    return months === 1
+      ? "1 month ago"
+      : `${months} months ago`;
+  }
+
+  return years === 1
+    ? "1 year ago"
+    : `${years} years ago`;
+}
+
+
 export function createChirpCard(chirp) {
 
   // Create the main card
@@ -22,7 +83,12 @@ export function createChirpCard(chirp) {
     avatarImage.alt = authorName;
     avatar.appendChild(avatarImage);
   } else {
-    avatar.textContent = authorName.charAt(0).toUpperCase();
+  const segmenter = new Intl.Segmenter();
+
+  const characters = [...segmenter.segment(authorName)];
+
+  avatar.textContent =
+    characters[0]?.segment.toUpperCase() || "?";
   }
 
   // Create author name
@@ -30,13 +96,11 @@ export function createChirpCard(chirp) {
   author.className = "chirp-author";
   author.textContent = authorName;
 
-  // Create date
+  // Display relative creation time
   const date = document.createElement("small");
   date.className = "chirp-date";
 
-  date.textContent = chirp.created_at
-    ? new Date(chirp.created_at).toLocaleString()
-    : "";
+  date.textContent = formatRelativeTime(chirp.created_at);
 
   // Create header
   const header = document.createElement("div");
@@ -45,7 +109,13 @@ export function createChirpCard(chirp) {
   const authorInfo = document.createElement("div");
   authorInfo.className = "chirp-author-info";
 
-  authorInfo.append(author, date);
+  // Container for username and mood
+  const authorRow = document.createElement("div");
+  authorRow.className = "chirp-author-row";
+
+  authorRow.appendChild(author);
+
+  authorInfo.append(authorRow, date);
   header.append(avatar, authorInfo);
 
   // Create chirp message
@@ -72,20 +142,94 @@ export function createChirpCard(chirp) {
     category.textContent = `#${chirp.tag.replace(/^#/, "")}`;
   }
 
-  // Create badge container
-  const metadata = document.createElement("div");
-  metadata.className = "chirp-metadata";
+  // Add mood next to the username
+  if (chirp.sentiment) {
+  const feeling = document.createElement("span");
+  feeling.className = "chirp-feeling";
+  feeling.textContent = " is feeling";
 
-  if (chirp.sentiment) metadata.appendChild(mood);
-  if (chirp.tag) metadata.appendChild(category);
+  authorRow.append(feeling, mood);
+  }
+
+  // Add category to the top-right corner
+  if (chirp.tag) {
+  header.appendChild(category);
+  }
+
+  // Create like button
+  const likeButton = document.createElement("button");
+  likeButton.className = "chirp-like-button";
+  likeButton.setAttribute("aria-label", "Like chirp");
+
+  // Create heart icon
+  const likeIcon = document.createElement("span");
+  likeIcon.className = "chirp-like-icon";
+  likeIcon.textContent = "♡";
+  likeIcon.setAttribute("aria-hidden", "true");
+
+  // Create like count
+  const likeCount = document.createElement("span");
+  likeCount.className = "chirp-like-count";
+  likeCount.textContent = chirp.likes ?? 0;
+
+  // Add icon and count to the button
+  likeButton.append(likeIcon, likeCount);
+
+  // Create a unique storage key for each chirp
+  const likeKey = `liked-chirp-${chirp.id}`;
+
+  // Check whether the user has already liked this chirp
+  const alreadyLiked = localStorage.getItem(likeKey) === "true";
+
+  // Restore liked status after refreshing
+  if (alreadyLiked) {
+  likeIcon.textContent = "♥";
+  likeButton.classList.add("liked");
+  likeButton.disabled = true;
+  }
+
+  // Handle like button click
+  likeButton.addEventListener("click", async () => {
+
+  // Prevent duplicate likes
+  if (localStorage.getItem(likeKey) === "true") {
+    return;
+  }
+
+  try {
+    likeButton.disabled = true;
+
+    const response = await fetch(
+      `https://hyperchirp.vercel.app/api/chirps/${chirp.id}/like`,
+      {
+        method: "POST"
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to like chirp");
+    }
+
+    // Update like count
+    chirp.likes = (chirp.likes ?? 0) + 1;
+    likeCount.textContent = chirp.likes;
+
+    // Change heart appearance
+    likeIcon.textContent = "♥";
+    likeButton.classList.add("liked");
+
+    // Remember that the user liked this chirp
+    localStorage.setItem(likeKey, "true");
+
+  } catch (error) {
+    console.error("Error liking chirp:", error);
+    likeButton.disabled = false;
+  }
+  });
 
   // Add everything to the card
-  card.append(header, message);
-
-  if (metadata.children.length > 0) {
-    card.appendChild(metadata);
-  }
+  card.append(header, message, likeButton);
 
   // Return completed card
   return card;
-}
+  }
