@@ -47,6 +47,9 @@
   margin: 0;
   font-size: 16px;
   color: #39134e;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Created date */
