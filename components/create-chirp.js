@@ -7,6 +7,7 @@ openChirpFormButton.addEventListener('click', showChirpForm);
 function showChirpForm() {
 	document.querySelector('.gray-overlay').classList.remove('hidden');
 	document.querySelector('.chirp-form').classList.remove('hidden');
+	loadUsernameAndPhotoFromLocalStorage();
 }
 
 //function to close the feed form
@@ -40,14 +41,13 @@ composeForm.addEventListener('submit', async (e) => {
 		tag: data.get('tag').trim() || undefined,
 		sentiment: data.get('sentiment')
 	};
-	console.log(payload);
 	const file = data.get('myImage');
 
 	if (file instanceof File && file.size > 0) {
 		payload.author_avatar = await uploadAvatar(file);
 	}
-	console.log(payload.author_avatar);
 	postChirp(payload);
+	saveUsernameAndPhotoToLocalStorage(payload);
 });
 //tapping on X button in the chirp form will clear all fields and close the form,
 //it will clear the form because X button has type=reset attribute
@@ -82,7 +82,6 @@ async function postChirp(payload) {
 		console.error(error);
 		showErrorMessage();
 	}
-	console.log(payload);
 }
 
 function showErrorMessage() {
@@ -106,7 +105,6 @@ function updateUserPicture(event) {
 	if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
 	avatarPreviewUrl = URL.createObjectURL(file);
 	document.querySelector('.username').src = avatarPreviewUrl;
-	console.log(avatarPreviewUrl);
 }
 
 document
@@ -142,8 +140,34 @@ async function classifyChirp(content, classCode) {
 		}
 	);
 	const result = await response.json();
-	console.log(result);
 	if (!response.ok)
 		throw new Error(result.error || 'HTTP ' + response.status);
 	return result;
+}
+
+//next time you post the username and picture, if any set them, will persist
+function saveUsernameAndPhotoToLocalStorage(payload) {
+	let userName = payload.author_name;
+	let photo = payload.author_avatar;
+	if (userName) {
+		localStorage.setItem('authorName', userName);
+	}
+	if (photo) {
+		localStorage.setItem('photo', photo);
+	}
+}
+
+function loadUsernameAndPhotoFromLocalStorage() {
+	let authorFromLocalStorage = localStorage.getItem('authorName');
+	console.log(localStorage.getItem('authorName'));
+	let photoFromLocalStorage = localStorage.getItem('photo');
+	console.log(localStorage.getItem('photo'));
+
+	// Restore liked status after refreshing
+	if (authorFromLocalStorage) {
+		document.querySelector('#author').value = authorFromLocalStorage;
+	}
+	if (photoFromLocalStorage) {
+		document.querySelector('.username').src = photoFromLocalStorage;
+	}
 }

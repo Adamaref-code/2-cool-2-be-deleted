@@ -220,10 +220,11 @@ label {
 	}
 
 	#author {
-		height: 10vw;
+		height: 5vw;
 		padding: 0;
+		padding-left: 1vw;
 		margin: 0;
-		width: 30vw;
+		width: 25vw;
 	}
 
 	#open-chirp-form-button {
@@ -240,11 +241,11 @@ label {
 	.chirp-form__username-and-image {
 		border-radius: var(--radius-pill);
 		background-color: rgba(243, 243, 243, 0.751);
-		width: 50vw;
+		width: 55vw;
 		display: flex;
 		align-items: center;
 		height: 11vw;
-		gap: 0vw;
+		gap: 5vw;
 	}
 	.username {
 		margin-left: 0;
@@ -317,7 +318,7 @@ label {
 		padding: 2vw;
 	}
 	#message {
-		color: #948e8e;
+		color: #141313;
 		margin: 0;
 		padding: 2vw;
 	}
