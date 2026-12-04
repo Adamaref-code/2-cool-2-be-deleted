@@ -223,7 +223,7 @@ label {
 		height: 10vw;
 		padding: 0;
 		margin: 0;
-		width: 20vw;
+		width: 30vw;
 	}
 
 	#open-chirp-form-button {
@@ -244,19 +244,20 @@ label {
 		display: flex;
 		align-items: center;
 		height: 11vw;
-		gap: 3vw;
+		gap: 0vw;
 	}
 	.username {
 		margin-left: 0;
-		height: 11vw;
+		height: 10vw;
+		width: 10vw;
 	}
 	.submit_button {
 		font-size: 0.8rem;
 		border: none;
 		border-radius: 20px;
-		padding: 2vw;
-		width: 20vw;
-		margin-left: 6vw;
+		padding: 1vw;
+		width: 25vw;
+		margin-left: 1vw;
 		font-family: var(--font-family);
 	}
 	.chirp-form__top {
@@ -282,13 +283,14 @@ label {
 		display: flex;
 		justify-content: space-between;
 		margin-bottom: 1vw;
+		height: 4vw;
 	}
 
 	#author {
 		height: 4vw;
 		padding: 0;
 		margin: 0;
-		width: 20vw;
+		width: 10vw;
 	}
 
 	.chirp-form__close {
@@ -329,7 +331,7 @@ label {
 	}
 	.username {
 		margin-left: 0;
-		height: 5vw;
+		height: 3vw;
 	}
 	.submit_button,
 	#submit_button {
