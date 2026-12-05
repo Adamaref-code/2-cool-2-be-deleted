@@ -3,6 +3,22 @@ body,
 html {
 	margin: 0;
 	padding: 0;
+	background-color: #eee5f5;
+	display: flex;
+	justify-content: center;
+	gap: 2vw;
+}
+.ad {
+	height: 30vw;
+	width: 17vw;
+	margin-bottom: 4vw;
+	margin-top: 3vw;
+}
+.container {
+	padding-top: 3vw;
+}
+main {
+	background-color: var(--color-white);
 }
 .submit_button {
 	background-color: #dee908;
