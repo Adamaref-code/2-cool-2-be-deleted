@@ -223,9 +223,10 @@ textarea.input {
 /* layout */
 
 .container {
-    max-width: 700px;
+    width: min(700px, 100dvw);
     margin: 0 auto;
     padding: var(--space-md);
+    /* background: transparent; */
 }
 
 .flex {
@@ -286,4 +287,13 @@ textarea.input {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+}
+
+.ad {
+    opacity: 50%;
+}
+
+#open-chirp-form-button {
+    min-width: 80px;
+    min-height: 40px;
 }
