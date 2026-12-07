@@ -48,8 +48,10 @@
     border: none;
     background: transparent;
     font-size: 1.25rem;
-}
 
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
 
 
 @media (max-width: 768px) {
