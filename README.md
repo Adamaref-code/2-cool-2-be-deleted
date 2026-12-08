@@ -1,10 +1,51 @@
-# 2-cool-2-be-deleted
-API project assignment for Hyper Island school 
+# Hyper Chirp
 
+Hyper Chirp is a social feed application where users can create chirps, browse posts from other users, react to content, and filter posts by category.
+
+The API assignment project was developed as part of the Hyper Island Frontend Development program.
 
 <img width="428" height="362" alt="minimum-requirements" src="https://github.com/user-attachments/assets/ddda1a27-ad88-4c7b-b4e6-056248558308" />
 
+<img width="322" height="657" alt="Screenshot 2026-12-08 at 11 28 17" src="https://github.com/user-attachments/assets/2a4d1730-b10a-4d73-b369-c71152a3262e" />
 
+
+## Features
+
+- View chirps from the API
+- Create and submit new chirps
+- Upload profile pictures
+- Filter chirps by tag
+- View sentiment badges
+- Responsive design for desktop and mobile
+- Loading, error, and empty states
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Adamaref-code/2-cool-2-be-deleted
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd 2-cool-2-be-deleted
+```
+
+3. Open `index.html` in your browser.
+
+Then open the provided localhost URL in your browser.
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript (ES6 Modules)
+- GET and POST from the API
+- Cloudinary (image uploads)
+
+## Project Structure
 
 ```
 2-cool-2-be-deleted
@@ -19,3 +60,45 @@ API project assignment for Hyper Island school
 └─ style.css
 
 ```
+
+## Team Members
+
+- Margarita
+- Anna
+- Rubiya
+- Adam
+
+## Responsibilities
+
+### Feed & Data
+
+- Anna
+
+### Chirp Cards
+
+- Rubiya
+
+### Create Chirp
+
+- Margarita
+
+### Filters
+
+- Anna
+
+### Bug fixing
+
+- Adam
+
+## Future Improvements
+
+- User authentication
+- Editing posts
+- Deleting posts
+- Pagination
+- Bookmarking favourites
+- Dark mode
+
+## License
+
+Created for educational purposes at Hyper Island.
