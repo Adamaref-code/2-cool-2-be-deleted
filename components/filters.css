@@ -28,10 +28,6 @@
     scrollbar-width: none;
 }
 
-.filters::-webkit-scrollbar {
-    display: none;
-}
-
 
 .filters-wrapper {
     display: flex;
