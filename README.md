@@ -6,6 +6,8 @@ The API assignment project was developed as part of the Hyper Island Frontend De
 
 <img width="428" height="362" alt="minimum-requirements" src="https://github.com/user-attachments/assets/ddda1a27-ad88-4c7b-b4e6-056248558308" />
 
+<img width="428" height="362" alt="design" src="https://github.com/user-attachments/assets/ddda1a27-ad88-4c7b-b4e6-056248558308" />
+
 ## Features
 
 - View chirps from the API
@@ -39,9 +41,8 @@ Then open the provided localhost URL in your browser.
 - HTML5
 - CSS3
 - JavaScript (ES6 Modules)
-- Fetch API
+- GET and POST from the API
 - Cloudinary (image uploads)
-- Hyper Chirp API
 
 ## Project Structure
 
@@ -66,21 +67,27 @@ Then open the provided localhost URL in your browser.
 - Rubiya
 - Adam
 
-
 ## Responsibilities
 
 ### Feed & Data
-- Adam
+
 - Anna
 
 ### Chirp Cards
+
 - Rubiya
 
 ### Create Chirp
+
 - Margarita
 
 ### Filters
+
 - Anna
+
+### Bug fixing
+
+- Adam
 
 ## Future Improvements
 
