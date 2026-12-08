@@ -229,7 +229,7 @@ textarea.input {
     width: min(700px, 100dvw);
     margin: 0 auto;
     padding: var(--space-md);
-    /* background: transparent; */
+    background: transparent; 
 }
 
 .flex {
