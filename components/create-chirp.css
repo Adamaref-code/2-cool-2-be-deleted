@@ -242,7 +242,9 @@ label {
 		margin: 0;
 		width: 25vw;
 	}
-
+	.ad {
+		display: inline;
+	}
 	#open-chirp-form-button {
 		height: 8vw;
 		width: 22vw;
