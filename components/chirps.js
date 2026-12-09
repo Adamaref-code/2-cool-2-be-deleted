@@ -80,7 +80,7 @@ export function createChirpCard(chirp) {
   if (!chirp.is_anonymous && chirp.author_avatar) {
     const avatarImage = document.createElement("img");
     avatarImage.src = chirp.author_avatar;
-    avatarImage.alt = authorName;
+    avatarImage.alt = "";
     avatar.appendChild(avatarImage);
   } else {
   const segmenter = new Intl.Segmenter();
@@ -92,7 +92,7 @@ export function createChirpCard(chirp) {
   }
 
   // Create author name
-  const author = document.createElement("h3");
+  const author = document.createElement("h2");
   author.className = "chirp-author";
   author.textContent = authorName;
 

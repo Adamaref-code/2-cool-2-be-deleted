@@ -8,6 +8,10 @@ html {
 	justify-content: center;
 	gap: 2vw;
 }
+.button-and-header {
+	display: flex;
+	justify-content: space-between;
+}
 .ad {
 	height: 30vw;
 	width: 17vw;
@@ -21,14 +25,27 @@ main {
 	background-color: var(--color-white);
 }
 .submit_button {
-	background-color: #dee908;
+	background-color: #cdd707;
 	color: var(--color-black);
 }
+.chirp-dialog {
+	max-width: calc(100vw - 2rem);
+	max-height: calc(100vh - 2rem);
+	padding: 0;
+	overflow: auto;
+	border: 0;
+	background: transparent;
+}
+
+.chirp-dialog::backdrop {
+	background-color: #bcbec0ab;
+}
+
 .chirp-form {
 	font-family: var(--font-family);
 	display: flex;
 	flex-direction: column;
-	position: sticky;
+	position: relative;
 	background-color: var(--color-white);
 	padding: 1.7vw;
 	box-shadow: var(--shadow-sm);
@@ -43,6 +60,7 @@ main {
 	padding: 0;
 	margin: -1px;
 	overflow: hidden;
+	color:#141313;
 	clip: rect(0, 0, 0, 0);
 	white-space: nowrap;
 	border: 0;
@@ -82,10 +100,13 @@ textarea {
 	resize: none;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-	outline: none;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+	outline: 1px solid rgba(64, 22, 70, 0.429);
+	outline-offset: 2px;
+	border-radius: 10px;
 }
 
 hr {
@@ -107,39 +128,17 @@ hr {
 	padding: 2vw 5vw;
 	text-align: left;
 }
-#sentiment:open {
-	border-radius: 20px 20px 0 0;
-	border-style: solid solid none solid;
-}
-select,
-::picker(select) {
+#sentiment {
 	font-size: 0.8rem;
 	font-family: var(--font-family);
 	border: solid 1px var(--color-primary);
-	border-style: none solid solid solid;
-	border-radius: 0px 0px 14px 14px;
+	border-radius: var(--radius-pill);
 	background: var(--color-white);
-	position-area: bottom;
-	position-try-fallbacks: none;
-}
-select::picker-icon {
-	color: #948e8e;
 }
 
 option {
 	padding: 1vw;
 	margin: 1vw;
-}
-
-.gray-overlay {
-	background-color: #bcbec0ab;
-	height: 1000vh;
-	width: 100vw;
-	padding: 0;
-	margin: 0;
-	position: absolute;
-	top: 0;
-	left: 0;
 }
 
 .loader-icon {
@@ -230,6 +229,10 @@ label {
 
 /* mobile */
 @media (max-width: 460px) {
+
+	body, html {
+		margin-top:4vw;
+	}
 	#tag {
 		font-size: 0.8rem;
 		width: 15vw;
@@ -252,8 +255,6 @@ label {
 		padding: 1vw;
 	}
 	.chirp-form {
-		top: 15%;
-		left: 13%;
 		width: 75vw;
 	}
 	.chirp-form__username-and-image {
@@ -283,10 +284,6 @@ label {
 		display: flex;
 		justify-content: space-between;
 		margin-bottom: 5vw;
-	}
-	select,
-	::picker(select) {
-		appearance: base-select;
 	}
 }
 
@@ -329,8 +326,6 @@ label {
 	}
 
 	.chirp-form {
-		top: 5%;
-		left: 30%;
 		width: 40vw;
 		height: 20vw;
 		padding: 2vw;

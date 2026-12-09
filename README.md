@@ -4,14 +4,9 @@ Hyper Chirp is a social feed application where users can create chirps, browse p
 
 The API assignment project was developed as part of the Hyper Island Frontend Development program.
 
-## Data Structure 
-
 <img width="428" height="362" alt="minimum-requirements" src="https://github.com/user-attachments/assets/ddda1a27-ad88-4c7b-b4e6-056248558308" />
 
-## Mobile First Design
-
-<img width="322" height="657" alt="Screenshot 2026-12-08 at 11 28 17" src="https://github.com/user-attachments/assets/2a4d1730-b10a-4d73-b369-c71152a3262e" />
-
+<img width="428" height="362" alt="design" src="https://github.com/user-attachments/assets/ddda1a27-ad88-4c7b-b4e6-056248558308" />
 
 ## Features
 

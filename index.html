@@ -7,7 +7,7 @@
 		<link rel="stylesheet" href="components/filters.css" />
 		<link rel="stylesheet" href="components/create-chirp.css" />
 		<link rel="stylesheet" href="components/chirps.css" />
-
+  		<link rel="icon" type="image/x-icon" href="/src/images/favIcon.png">
 		<title>HYPER CHIRP</title>
 
 		<script type="module" src="script.js"></script>
@@ -16,32 +16,32 @@
 		<div>
 			<img
 				class="ad"
+				alt="a picture of an ad for a mobile game, not clickable. A lady is in bed and the daughter is hungry."
 				src="src/images/Screenshot 2026-12-04 at 12.30.11.png"
 			/>
 			<img
 				class="ad"
+				alt="a picture of an ad for a mobile game, not clickable. Two people are drowning."
 				src="src/images/Screenshot 2026-12-04 at 13.05.14.png"
 			/>
 		</div>
 		<main class="container">
 			<header>
-				<div>
-					<h2 class="page-logo">HYPER CHIRP</h2>
-				</div>
-
-				<div class="for-a-loader" id="for-a-loader"></div>
-				<div class="button-container">
+				<article class="button-and-header">
+					<h1 class="page-logo">HYPER CHIRP</h1>
 					<button
 						id="open-chirp-form-button"
 						class="submit_button open-chirp-form"
 					>
 						Post
 					</button>
-				</div>
+				</article>
+
+				<div class="for-a-loader" id="for-a-loader"></div>
 			</header>
 
-			<div class="gray-overlay hidden" id="gray-overlay">
-				<form class="chirp-form hidden" id="chirp-form">
+			<dialog class="chirp-dialog" id="chirp-dialog" aria-label="Create a chirp">
+				<form class="chirp-form" id="chirp-form">
 					<div class="chirp-form__top" id="chirp-form__top">
 						<div
 							class="chirp-form__username-and-image"
@@ -95,15 +95,12 @@
 					>
 						<label class="hidden" for="tag">Tag, optional</label>
 						<input id="tag" name="tag" placeholder="#tag" />
-						<label class="hidden" for="sentiment"
-							>Select your mood, optional</label
-						>
+						<label class="hidden" for="sentiment">Mood (optional)</label>
 						<select
-							placeholder="mood"
 							id="sentiment"
 							name="sentiment"
 						>
-							<option value="mood" disabled hidden selected>
+							<option value="" selected>
 								Mood
 							</option>
 							<option class="mood__positive" value="Positive">
@@ -128,23 +125,25 @@
 						</button>
 					</div>
 				</form>
-			</div>
+			</dialog>
 			<div class="filters-wrapper">
-				<button id="scroll-left" class="filter-scroll">❮</button>
+				<button id="scroll-left" class="filter-scroll" aria-label="Scroll filters left" disabled>❮</button>
 
-				<nav class="filters" id="filters"></nav>
+				<nav class="filters" id="filters" aria-label="Filter chirps by tag"></nav>
 
-				<button id="scroll-right" class="filter-scroll">❯</button>
+				<button id="scroll-right" class="filter-scroll" aria-label="Scroll filters right" disabled>❯</button>
 			</div>
 			<div id="chirps"></div>
 		</main>
 		<div>
 			<img
 				class="ad"
+				alt="a picture of an ad for a mobile game, not clickable. It says: Warning! Annoying popup."
 				src="src/images/Screenshot 2026-12-04 at 12.29.38.png"
 			/>
 			<img
 				class="ad"
+				alt="a picture of an ad for a mobile game, not clickable. Men are fighting a woman snake."
 				src="src/images/Screenshot 2026-12-04 at 13.04.42.png"
 			/>
 		</div>

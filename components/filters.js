@@ -26,14 +26,14 @@ window.loadFilters = loadFilters;
 
 function renderFilters(tags) {
     filtersContainer.innerHTML = `
-        <button class="filter-chip active" data-filter="all">
+        <button class="filter-chip active" data-filter="all" aria-pressed="true">
             All
         </button>
     `;
 
     tags.forEach((tag) => {
         filtersContainer.innerHTML += `
-            <button class="filter-chip" data-filter="${tag}">
+            <button class="filter-chip" data-filter="${tag}" aria-pressed="false">
                 #${tag}
             </button>
         `;
@@ -51,9 +51,11 @@ function addFilterListeners() {
 
             filterButtons.forEach((button) => {
                 button.classList.remove('active');
+                button.setAttribute('aria-pressed', 'false');
             });
 
             event.currentTarget.classList.add('active');
+            event.currentTarget.setAttribute('aria-pressed', 'true');
         });
     });
 }
@@ -65,11 +67,13 @@ function updateChevronVisibility() {
     const atStart = filtersContainer.scrollLeft <= 0;
     const atEnd = filtersContainer.scrollLeft >= maxScrollLeft - 5;
 
-    leftChevron.style.opacity = atStart ? '0' : '1';
-    leftChevron.style.pointerEvents = atStart ? 'none' : 'auto';
+    setChevronHidden(leftChevron, atStart);
+    setChevronHidden(rightChevron, atEnd);
+}
 
-    rightChevron.style.opacity = atEnd ? '0' : '1';
-    rightChevron.style.pointerEvents = atEnd ? 'none' : 'auto';
+function setChevronHidden(chevron, hidden) {
+    chevron.classList.toggle('hidden', hidden);
+    chevron.disabled = hidden;
 }
 
 filtersContainer.addEventListener('scroll', updateChevronVisibility);
