@@ -94,6 +94,15 @@ Then open the provided localhost URL in your browser.
 
 - Adam
 
+## Accessibility
+
+- Margarita
+
+Accessibility score: 10/10!
+
+<img width="1499" height="806" alt="Screenshot 2026-12-09 at 15 21 25" src="https://github.com/user-attachments/assets/aa8d6419-f7c0-465a-8385-23dbbb284e92" />
+
+
 ## Future Improvements
 
 - User authentication
