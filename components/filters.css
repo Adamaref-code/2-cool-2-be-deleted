@@ -50,6 +50,10 @@
 }
 
 
+.filter-scroll.hidden {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .filters {
         display: flex;
