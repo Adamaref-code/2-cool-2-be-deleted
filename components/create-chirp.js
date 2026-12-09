@@ -1,21 +1,19 @@
 //Rita works on this file
 const composeForm = document.querySelector('#chirp-form');
+const chirpDialog = document.querySelector('#chirp-dialog');
 const openChirpFormButton = document.getElementById('open-chirp-form-button');
 //tapping on Post button in the feed opens the form
 openChirpFormButton.addEventListener('click', showChirpForm);
-openChirpFormButton.addEventListener("keydown", showChirpForm);
 
 //function to open the feed form
 function showChirpForm() {
-	document.querySelector('.gray-overlay').classList.remove('hidden');
-	document.querySelector('.chirp-form').classList.remove('hidden');
+	chirpDialog.showModal();
 	loadUsernameAndPhotoFromLocalStorage();
 }
 
 //function to close the feed form
 function hideChirpForm() {
-	document.querySelector('.gray-overlay').classList.add('hidden');
-	document.querySelector('.chirp-form').classList.add('hidden');
+	chirpDialog.close();
 }
 
 export function showLoaderIcon() {
@@ -41,7 +39,7 @@ composeForm.addEventListener('submit', async (e) => {
 		is_anonymous: !data.get('author_name').trim(), //this is not an error!  This one is a boolean and will be false when there’s an author name, and true when the field is empty.
 		content: data.get('content').trim(),
 		tag: data.get('tag').trim() || undefined,
-		sentiment: data.get('sentiment')
+		sentiment: data.get('sentiment') || undefined
 	};
 	const file = data.get('myImage');
 

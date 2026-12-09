@@ -42,8 +42,8 @@
 				</div>
 			</header>
 
-			<div class="gray-overlay hidden" id="gray-overlay">
-				<form class="chirp-form hidden" id="chirp-form">
+			<dialog class="chirp-dialog" id="chirp-dialog" aria-label="Create a chirp">
+				<form class="chirp-form" id="chirp-form">
 					<div class="chirp-form__top" id="chirp-form__top">
 						<div
 							class="chirp-form__username-and-image"
@@ -97,15 +97,12 @@
 					>
 						<label class="hidden" for="tag">Tag, optional</label>
 						<input id="tag" name="tag" placeholder="#tag" />
-						<label class="hidden" for="sentiment"
-							>Select your mood, optional</label
-						>
+						<label class="hidden" for="sentiment">Mood (optional)</label>
 						<select
-							placeholder="mood"
 							id="sentiment"
 							name="sentiment"
 						>
-							<option value="mood" disabled hidden selected>
+							<option value="" selected>
 								Mood
 							</option>
 							<option class="mood__positive" value="Positive">
@@ -130,7 +127,7 @@
 						</button>
 					</div>
 				</form>
-			</div>
+			</dialog>
 			<div class="filters-wrapper">
 				<button id="scroll-left" class="filter-scroll" aria-label="Scroll filters left" disabled>❮</button>
 
