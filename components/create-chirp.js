@@ -3,6 +3,8 @@ const composeForm = document.querySelector('#chirp-form');
 const openChirpFormButton = document.getElementById('open-chirp-form-button');
 //tapping on Post button in the feed opens the form
 openChirpFormButton.addEventListener('click', showChirpForm);
+openChirpFormButton.addEventListener("keydown", showChirpForm);
+
 //function to open the feed form
 function showChirpForm() {
 	document.querySelector('.gray-overlay').classList.remove('hidden');
