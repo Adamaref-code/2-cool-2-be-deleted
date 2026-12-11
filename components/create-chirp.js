@@ -38,7 +38,7 @@ composeForm.addEventListener('submit', async (e) => {
 		author_name: data.get('author_name').trim() || 'anonymous',
 		is_anonymous: !data.get('author_name').trim(), //this is not an error!  This one is a boolean and will be false when there’s an author name, and true when the field is empty.
 		content: data.get('content').trim(),
-		tag: data.get('tag').trim() || undefined,
+		tag: data.get('tag').trim().replace(/^#+/, '') || undefined,
 		sentiment: data.get('sentiment') || undefined
 	};
 	const file = data.get('myImage');
